@@ -1,0 +1,403 @@
+{
+  "schema": "clawhunt.playtrajectory/1",
+  "material_type": "multiplayer_playthrough_trajectory",
+  "match_id": "core-rush-v020-seed202-collector-vs-hunter",
+  "scenario": "ranked-duel:seed202",
+  "created_utc": "2026-12-23T07:55:41.430Z",
+  "ended_utc": "2026-12-23T07:56:12.812Z",
+  "game": {
+    "id": "core-rush",
+    "title": "Core Rush",
+    "version": "0.2.0",
+    "git_commit": "6157de28a61477e4f749826309f738f60c217d67",
+    "git_dirty": false,
+    "git_tag": "v0.2.0",
+    "git_branch": "master",
+    "renderer": "renderer-1",
+    "rules": {
+      "game_id": "core-rush",
+      "game_title": "Core Rush",
+      "version": "0.2.0",
+      "width": 15,
+      "height": 11,
+      "walls": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          14,
+          10
+        ]
+      ],
+      "starts": [
+        [
+          2,
+          5
+        ],
+        [
+          12,
+          5
+        ]
+      ],
+      "start_dirs": [
+        "R",
+        "L"
+      ],
+      "win_score": 10,
+      "total_ticks": 1200,
+      "tick_rate_hz": 20,
+      "frame_every_n_ticks": 2,
+      "spawn_interval_ticks": 30,
+      "max_coins": 3,
+      "fire_cooldown_ticks": 30,
+      "stun_ticks": 15,
+      "input_lead_ticks": 3,
+      "projectile_step": 1,
+      "coin_spawn_avoids_walls": true,
+      "scoring": {
+        "coin": 1,
+        "hit_penalty": -1
+      }
+    },
+    "rules_hash": "91265b53a0fc981f62e4b863d22844b056fefc5a5857415007a68fdb7716dc28",
+    "seed": 202,
+    "tick_rate_hz": 20,
+    "frame_rate_hz": 10.0,
+    "frame_every_n_ticks": 2
+  },
+  "players": [
+    {
+      "slot": 1,
+      "name": "Collector-02",
+      "strategy": "collector",
+      "remote": "127.0.0.1:51301"
+    },
+    {
+      "slot": 2,
+      "name": "Hunter-02",
+      "strategy": "hunter",
+      "remote": "127.0.0.1:51302"
+    }
+  ],
+  "network": {
+    "protocol": "ndjson-tcp/1",
+    "bind": "127.0.0.1:51300",
+    "input_lead_ticks": 3,
+    "input_wait_ms": 400,
+    "protocol_version": 1,
+    "server_start_utc": "2026-12-23T07:55:41.430Z",
+    "clients": [
+      {
+        "slot": 1,
+        "name": "Collector-02",
+        "strategy": "collector",
+        "remote": "127.0.0.1:51301",
+        "joined_utc": "2026-12-23T07:55:41.550Z",
+        "input_packets": 627,
+        "late_inputs": 0,
+        "duplicate_inputs": 0,
+        "connected_at_end": true
+      },
+      {
+        "slot": 2,
+        "name": "Hunter-02",
+        "strategy": "hunter",
+        "remote": "127.0.0.1:51302",
+        "joined_utc": "2026-12-23T07:55:41.561Z",
+        "input_packets": 627,
+        "late_inputs": 0,
+        "duplicate_inputs": 0,
+        "connected_at_end": true
+      }
+    ],
+    "server_end_utc": "2026-12-23T07:56:12.812Z",
+    "missed_inputs": 0,
+    "last_tick": 625
+  },
+  "result": {
+    "winner": 1,
+    "scores": [
+      10,
+      9
+    ],
+    "ticks": 625,
+    "duration_ms": 31250.0,
+    "wall_duration_ms": 31204.0,
+    "end_reason": "win_score",
+    "finished": true,
+    "final_state_hash": "a62a0b52a587c110b92e9a77c4065c368476bb5e602bf51a56370365151caf22"
+  },
+  "alignment": {
+    "tick_origin": 0,
+    "state_semantics": "state[t] is the state after applying inputs[t]; inputs[0] is empty",
+    "frame_rule": "the frame at tick t renders state[t]; frames are captured when t % frame_every_n_ticks == 0",
+    "input_rule": "inputs.jsonl tick t is exactly the input object used by step() to produce state[t]",
+    "result_rule": "scores, positions, winner and end_reason are fields of state[t]",
+    "replay_rule": "start from state[0], apply inputs[1..N] in order, and compare every state hash and re-rendered frame",
+    "index_file": "trajectory.csv"
+  },
+  "counts": {
+    "ticks": 625,
+    "states": 626,
+    "input_rows": 626,
+    "frames": 313,
+    "events": 313,
+    "missed_inputs": 0
+  },
+  "files": {
+    "inputs": "inputs.jsonl",
+    "states": "states.jsonl",
+    "events": "events.jsonl",
+    "frames_index": "frames.jsonl",
+    "trajectory_csv": "trajectory.csv",
+    "frames_dir": "frames/"
+  },
+  "file_hashes": {
+    "inputs.jsonl": "9c204f7915ff809444ce4b43377c7d93bd4e28b1bb51abb4266b0340f7df2474",
+    "states.jsonl": "f536cc70fa5886797ccfdc081497015673404bab33dde5748ad781e81d749ba7",
+    "events.jsonl": "7fed06f4b9cf0dffff593fac55bb40b15adac5d01a6c8a2aac57838280ef51bc",
+    "frames.jsonl": "56b602f24276f177afdb86ff6104d2d8cc37013f567fa886d8e6163aae449bc7",
+    "trajectory.csv": "fecbe657cca1422236a229992cfe02692e930669a4d63fa7d6929dec74b7a3c5"
+  }
+}

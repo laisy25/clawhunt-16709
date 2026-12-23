@@ -1,0 +1,266 @@
+{
+  "schema": "clawhunt.verification/1",
+  "generated_utc": "2026-12-23T08:03:09.559Z",
+  "tool": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "pillow": "12.3.0",
+    "verifier": "scripts\\verify_all.py"
+  },
+  "folder": "C:\\Users\\36315\\Documents\\Codex\\ClawHunt-Control\\data\\ClawHunt-DSH\\16709\\owner\\project\\data\\trajectories",
+  "trajectory_count": 3,
+  "all_ok": true,
+  "totals": {
+    "ticks": 1236,
+    "frames": 620,
+    "frames_rendered_and_matched": 620,
+    "replay_ticks": 1236,
+    "coin_spawn_events": 40,
+    "wall_coin_spawns": 2,
+    "missed_inputs": 0
+  },
+  "trajectories": [
+    {
+      "path": "C:\\Users\\36315\\Documents\\Codex\\ClawHunt-Control\\data\\ClawHunt-DSH\\16709\\owner\\project\\data\\trajectories\\bug001-v010-seed1",
+      "match_id": "bug001-v010-seed1",
+      "scenario": "bug-repro:BUG-001",
+      "version": "0.1.0",
+      "ticks": 150,
+      "frames": 76,
+      "frames_rendered_and_matched": 76,
+      "replay_ticks": 150,
+      "wall_coin_spawns": 2,
+      "coin_spawn_events": 5,
+      "known_defects": [
+        {
+          "id": "BUG-001",
+          "title": "coin spawned on a wall cell under v0.1.0 rules",
+          "count": 2,
+          "ticks": [
+            60,
+            90
+          ],
+          "cells": [
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      ],
+      "result": {
+        "winner": 1,
+        "scores": [
+          2,
+          0
+        ],
+        "ticks": 150,
+        "duration_ms": 7500.0,
+        "wall_duration_ms": 7468.0,
+        "end_reason": "time_cap",
+        "finished": true,
+        "final_state_hash": "13f89587cb326b4514f2253b9b47aae1823d3e49a9304014f40c33bd9dc889c1"
+      },
+      "counts": {
+        "ticks": 150,
+        "states": 151,
+        "input_rows": 151,
+        "frames": 76,
+        "events": 79
+      },
+      "network_clients": [
+        {
+          "slot": 1,
+          "name": "Alpha",
+          "remote": "127.0.0.1:57239",
+          "input_packets": 152
+        },
+        {
+          "slot": 2,
+          "name": "Bravo",
+          "remote": "127.0.0.1:57240",
+          "input_packets": 152
+        }
+      ],
+      "missed_inputs": 0,
+      "checks": {
+        "rules_hash_matches": true,
+        "state_ticks_contiguous": true,
+        "input_ticks_contiguous": true,
+        "initial_state_matches_rules_seed": true,
+        "tick0_inputs_empty": true,
+        "replay_reproduces_every_tick": true,
+        "frame_index_matches_expected_ticks": true,
+        "frame_files_and_hashes_ok": true,
+        "frames_rerender_pixel_identical": true,
+        "csv_join_table_ok": true,
+        "result_matches_final_state": true,
+        "match_end_event_consistent": true,
+        "coin_rule_fixed": false,
+        "coin_spawn_events": 5,
+        "wall_coin_spawns": 2,
+        "counts_match": true,
+        "file_hashes_ok": true,
+        "two_distinct_clients": true,
+        "no_missed_inputs": true
+      },
+      "errors": [],
+      "warnings": [
+        "BUG-001 observed under the v0.1.0 rule set (expected for the repro)"
+      ],
+      "ok": true,
+      "elapsed_ms": 841.4
+    },
+    {
+      "path": "C:\\Users\\36315\\Documents\\Codex\\ClawHunt-Control\\data\\ClawHunt-DSH\\16709\\owner\\project\\data\\trajectories\\core-rush-v020-seed101-hunter-vs-collector",
+      "match_id": "core-rush-v020-seed101-hunter-vs-collector",
+      "scenario": "ranked-duel:seed101",
+      "version": "0.2.0",
+      "ticks": 461,
+      "frames": 231,
+      "frames_rendered_and_matched": 231,
+      "replay_ticks": 461,
+      "wall_coin_spawns": 0,
+      "coin_spawn_events": 15,
+      "known_defects": [],
+      "result": {
+        "winner": 2,
+        "scores": [
+          4,
+          10
+        ],
+        "ticks": 461,
+        "duration_ms": 23050.0,
+        "wall_duration_ms": 23000.0,
+        "end_reason": "win_score",
+        "finished": true,
+        "final_state_hash": "fe4827b4e0974ef42f212e87c2f6b8aaa74d28639c8676613bd0c6d6e23c93ad"
+      },
+      "counts": {
+        "ticks": 461,
+        "states": 462,
+        "input_rows": 462,
+        "frames": 231,
+        "events": 238
+      },
+      "network_clients": [
+        {
+          "slot": 1,
+          "name": "Hunter-01",
+          "remote": "127.0.0.1:59860",
+          "input_packets": 463
+        },
+        {
+          "slot": 2,
+          "name": "Collector-01",
+          "remote": "127.0.0.1:59861",
+          "input_packets": 463
+        }
+      ],
+      "missed_inputs": 0,
+      "checks": {
+        "rules_hash_matches": true,
+        "state_ticks_contiguous": true,
+        "input_ticks_contiguous": true,
+        "initial_state_matches_rules_seed": true,
+        "tick0_inputs_empty": true,
+        "replay_reproduces_every_tick": true,
+        "frame_index_matches_expected_ticks": true,
+        "frame_files_and_hashes_ok": true,
+        "frames_rerender_pixel_identical": true,
+        "csv_join_table_ok": true,
+        "result_matches_final_state": true,
+        "match_end_event_consistent": true,
+        "coin_rule_fixed": true,
+        "coin_spawn_events": 15,
+        "wall_coin_spawns": 0,
+        "counts_match": true,
+        "file_hashes_ok": true,
+        "two_distinct_clients": true,
+        "no_missed_inputs": true
+      },
+      "errors": [],
+      "warnings": [],
+      "ok": true,
+      "elapsed_ms": 2487.4
+    },
+    {
+      "path": "C:\\Users\\36315\\Documents\\Codex\\ClawHunt-Control\\data\\ClawHunt-DSH\\16709\\owner\\project\\data\\trajectories\\core-rush-v020-seed202-collector-vs-hunter",
+      "match_id": "core-rush-v020-seed202-collector-vs-hunter",
+      "scenario": "ranked-duel:seed202",
+      "version": "0.2.0",
+      "ticks": 625,
+      "frames": 313,
+      "frames_rendered_and_matched": 313,
+      "replay_ticks": 625,
+      "wall_coin_spawns": 0,
+      "coin_spawn_events": 20,
+      "known_defects": [],
+      "result": {
+        "winner": 1,
+        "scores": [
+          10,
+          9
+        ],
+        "ticks": 625,
+        "duration_ms": 31250.0,
+        "wall_duration_ms": 31204.0,
+        "end_reason": "win_score",
+        "finished": true,
+        "final_state_hash": "a62a0b52a587c110b92e9a77c4065c368476bb5e602bf51a56370365151caf22"
+      },
+      "counts": {
+        "ticks": 625,
+        "states": 626,
+        "input_rows": 626,
+        "frames": 313,
+        "events": 313
+      },
+      "network_clients": [
+        {
+          "slot": 1,
+          "name": "Collector-02",
+          "remote": "127.0.0.1:51301",
+          "input_packets": 627
+        },
+        {
+          "slot": 2,
+          "name": "Hunter-02",
+          "remote": "127.0.0.1:51302",
+          "input_packets": 627
+        }
+      ],
+      "missed_inputs": 0,
+      "checks": {
+        "rules_hash_matches": true,
+        "state_ticks_contiguous": true,
+        "input_ticks_contiguous": true,
+        "initial_state_matches_rules_seed": true,
+        "tick0_inputs_empty": true,
+        "replay_reproduces_every_tick": true,
+        "frame_index_matches_expected_ticks": true,
+        "frame_files_and_hashes_ok": true,
+        "frames_rerender_pixel_identical": true,
+        "csv_join_table_ok": true,
+        "result_matches_final_state": true,
+        "match_end_event_consistent": true,
+        "coin_rule_fixed": true,
+        "coin_spawn_events": 20,
+        "wall_coin_spawns": 0,
+        "counts_match": true,
+        "file_hashes_ok": true,
+        "two_distinct_clients": true,
+        "no_missed_inputs": true
+      },
+      "errors": [],
+      "warnings": [],
+      "ok": true,
+      "elapsed_ms": 3162.8
+    }
+  ],
+  "elapsed_ms": 6675.0
+}

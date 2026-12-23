@@ -1,0 +1,231 @@
+{
+  "schema": "clawhunt.trajectory-summary/1",
+  "trajectory_count": 3,
+  "totals": {
+    "ticks": 1236,
+    "frames": 620,
+    "mb": 18.49,
+    "files": 638
+  },
+  "trajectories": [
+    {
+      "match_id": "bug001-v010-seed1",
+      "scenario": "bug-repro:BUG-001",
+      "version": "0.1.0",
+      "git_commit": "34661e8e835ec638641231ca521167a0ac4bf705",
+      "git_tag": "v0.1.0",
+      "seed": 1,
+      "rules_hash": "40220cf4f6342e6523193c568acfb3b70f91072be7c6289117965e5bb1fca10a",
+      "ticks": 150,
+      "nominal_duration_s": 7.5,
+      "wall_duration_s": 7.468,
+      "frames": 76,
+      "players": [
+        {
+          "slot": 1,
+          "name": "Alpha",
+          "strategy": "hunter"
+        },
+        {
+          "slot": 2,
+          "name": "Bravo",
+          "strategy": "collector"
+        }
+      ],
+      "winner": 1,
+      "scores": [
+        2,
+        0
+      ],
+      "end_reason": "time_cap",
+      "missed_inputs": 0,
+      "event_counts": {
+        "coin_pickup": 2,
+        "coin_spawn": 5,
+        "fire": 5,
+        "match_end": 1,
+        "move_blocked": 54,
+        "move_conflict": 4,
+        "network_join": 2,
+        "projectile_blocked": 5,
+        "server_match_complete": 1
+      },
+      "coin_spawns": 5,
+      "coin_pickups": 2,
+      "hits": 0,
+      "hit_ticks": [],
+      "wall_coin_spawns": [
+        {
+          "tick": 60,
+          "coin": [
+            3,
+            8
+          ]
+        },
+        {
+          "tick": 90,
+          "coin": [
+            3,
+            2
+          ]
+        }
+      ],
+      "network_clients": [
+        {
+          "slot": 1,
+          "name": "Alpha",
+          "remote": "127.0.0.1:57239",
+          "input_packets": 152
+        },
+        {
+          "slot": 2,
+          "name": "Bravo",
+          "remote": "127.0.0.1:57240",
+          "input_packets": 152
+        }
+      ],
+      "files": 82,
+      "bytes": 2287721,
+      "mb": 2.18,
+      "counts_consistent": true
+    },
+    {
+      "match_id": "core-rush-v020-seed101-hunter-vs-collector",
+      "scenario": "ranked-duel:seed101",
+      "version": "0.2.0",
+      "git_commit": "6157de28a61477e4f749826309f738f60c217d67",
+      "git_tag": "v0.2.0",
+      "seed": 101,
+      "rules_hash": "91265b53a0fc981f62e4b863d22844b056fefc5a5857415007a68fdb7716dc28",
+      "ticks": 461,
+      "nominal_duration_s": 23.05,
+      "wall_duration_s": 23.0,
+      "frames": 231,
+      "players": [
+        {
+          "slot": 1,
+          "name": "Hunter-01",
+          "strategy": "hunter"
+        },
+        {
+          "slot": 2,
+          "name": "Collector-01",
+          "strategy": "collector"
+        }
+      ],
+      "winner": 2,
+      "scores": [
+        4,
+        10
+      ],
+      "end_reason": "win_score",
+      "missed_inputs": 0,
+      "event_counts": {
+        "coin_pickup": 15,
+        "coin_spawn": 15,
+        "fire": 14,
+        "hit": 1,
+        "match_end": 1,
+        "move_blocked": 158,
+        "move_conflict": 18,
+        "network_join": 2,
+        "projectile_blocked": 13,
+        "server_match_complete": 1
+      },
+      "coin_spawns": 15,
+      "coin_pickups": 15,
+      "hits": 1,
+      "hit_ticks": [
+        184
+      ],
+      "wall_coin_spawns": [],
+      "network_clients": [
+        {
+          "slot": 1,
+          "name": "Hunter-01",
+          "remote": "127.0.0.1:59860",
+          "input_packets": 463
+        },
+        {
+          "slot": 2,
+          "name": "Collector-01",
+          "remote": "127.0.0.1:59861",
+          "input_packets": 463
+        }
+      ],
+      "files": 237,
+      "bytes": 7201978,
+      "mb": 6.87,
+      "counts_consistent": true
+    },
+    {
+      "match_id": "core-rush-v020-seed202-collector-vs-hunter",
+      "scenario": "ranked-duel:seed202",
+      "version": "0.2.0",
+      "git_commit": "6157de28a61477e4f749826309f738f60c217d67",
+      "git_tag": "v0.2.0",
+      "seed": 202,
+      "rules_hash": "91265b53a0fc981f62e4b863d22844b056fefc5a5857415007a68fdb7716dc28",
+      "ticks": 625,
+      "nominal_duration_s": 31.25,
+      "wall_duration_s": 31.204,
+      "frames": 313,
+      "players": [
+        {
+          "slot": 1,
+          "name": "Collector-02",
+          "strategy": "collector"
+        },
+        {
+          "slot": 2,
+          "name": "Hunter-02",
+          "strategy": "hunter"
+        }
+      ],
+      "winner": 1,
+      "scores": [
+        10,
+        9
+      ],
+      "end_reason": "win_score",
+      "missed_inputs": 0,
+      "event_counts": {
+        "coin_pickup": 20,
+        "coin_spawn": 20,
+        "fire": 19,
+        "hit": 1,
+        "match_end": 1,
+        "move_blocked": 210,
+        "move_conflict": 21,
+        "network_join": 2,
+        "projectile_blocked": 18,
+        "server_match_complete": 1
+      },
+      "coin_spawns": 20,
+      "coin_pickups": 20,
+      "hits": 1,
+      "hit_ticks": [
+        256
+      ],
+      "wall_coin_spawns": [],
+      "network_clients": [
+        {
+          "slot": 1,
+          "name": "Collector-02",
+          "remote": "127.0.0.1:51301",
+          "input_packets": 627
+        },
+        {
+          "slot": 2,
+          "name": "Hunter-02",
+          "remote": "127.0.0.1:51302",
+          "input_packets": 627
+        }
+      ],
+      "files": 319,
+      "bytes": 9894160,
+      "mb": 9.44,
+      "counts_consistent": true
+    }
+  ]
+}
