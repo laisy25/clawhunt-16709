@@ -1,6 +1,6 @@
 {
   "schema": "clawhunt.verification/1",
-  "generated_utc": "2026-12-23T08:03:09.559Z",
+  "generated_utc": "2026-12-23T08:04:55.035Z",
   "tool": {
     "python": "3.12.14",
     "platform": "Windows-11-10.0.26300-SP0",
@@ -113,7 +113,7 @@
         "BUG-001 observed under the v0.1.0 rule set (expected for the repro)"
       ],
       "ok": true,
-      "elapsed_ms": 841.4
+      "elapsed_ms": 1050.2
     },
     {
       "path": "C:\\Users\\36315\\Documents\\Codex\\ClawHunt-Control\\data\\ClawHunt-DSH\\16709\\owner\\project\\data\\trajectories\\core-rush-v020-seed101-hunter-vs-collector",
@@ -186,7 +186,7 @@
       "errors": [],
       "warnings": [],
       "ok": true,
-      "elapsed_ms": 2487.4
+      "elapsed_ms": 3027.9
     },
     {
       "path": "C:\\Users\\36315\\Documents\\Codex\\ClawHunt-Control\\data\\ClawHunt-DSH\\16709\\owner\\project\\data\\trajectories\\core-rush-v020-seed202-collector-vs-hunter",
@@ -259,8 +259,8 @@
       "errors": [],
       "warnings": [],
       "ok": true,
-      "elapsed_ms": 3162.8
+      "elapsed_ms": 4121.0
     }
   ],
-  "elapsed_ms": 6675.0
+  "elapsed_ms": 8404.3
 }
