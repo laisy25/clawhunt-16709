@@ -74,7 +74,7 @@ def default_rules(version: str = "0.1.0") -> dict:
         "stun_ticks": 15,
         "input_lead_ticks": 3,
         "projectile_step": 1,
-        "coin_spawn_avoids_walls": False,
+        "coin_spawn_avoids_walls": True,
         "scoring": {"coin": 1, "hit_penalty": -1},
     }
 

@@ -397,7 +397,7 @@ def main(argv=None) -> int:
     parser.add_argument("--match-id", required=True)
     parser.add_argument("--scenario", default="ranked-duel")
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--game-version", default="0.1.0", help="rule-set version to record under")
+    parser.add_argument("--game-version", default="0.2.0", help="rule-set version to record under")
     parser.add_argument("--ticks", type=int, default=None, help="override total_ticks")
     parser.add_argument("--win-score", type=int, default=None, help="override win_score")
     parser.add_argument("--host", default="127.0.0.1")

@@ -192,6 +192,16 @@ class SimulationTests(unittest.TestCase):
                     self.assertNotIn(tuple(coin), {tuple(w) for w in fixed["walls"]})
             self.assertEqual(wall_spawns, 0, "seed %d spawned a wall coin" % seed)
 
+    def test_default_v02_fixes_coin_on_wall(self):
+        rules = rules_for("0.2.0")
+        self.assertTrue(rules["coin_spawn_avoids_walls"])
+        sim = CoreRushSim(rules, 1)
+        wall_spawns = 0
+        for _ in range(300):
+            state, events = sim.step({"1": hold(), "2": hold()})
+            wall_spawns += sum(1 for e in events if e["type"] == "coin_spawn" and e["on_wall"])
+        self.assertEqual(wall_spawns, 0)
+
     def test_rules_hash_is_canonical(self):
         a = rules_for("0.1.0")
         b = copy.deepcopy(a)
