@@ -53,7 +53,7 @@ def git_state() -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Verify all Core Rush trajectories")
     parser.add_argument("folder", nargs="?", default="data/trajectories")
-    parser.add_argument("--report", default=str(ROOT / "evidence" / "verification.json"))
+    parser.add_argument("--report", default="evidence/verification.json")
     parser.add_argument("--no-render", action="store_true")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
@@ -104,12 +104,19 @@ def main(argv=None) -> int:
         "trajectories": reports,
         "elapsed_ms": round((time.time() - started) * 1000.0, 1),
     }
-    Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.report).write_text(
+    report_path = Path(args.report)
+    if not report_path.is_absolute():
+        report_path = ROOT / report_path
+    try:
+        report_display = str(report_path.resolve().relative_to(ROOT))
+    except ValueError:
+        report_display = str(report_path)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(
         json.dumps(aggregate, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "schema": aggregate["schema"],
-        "report": args.report,
+        "report": report_display,
         "git": aggregate["git"],
         "all_ok": aggregate["all_ok"],
         "trajectory_count": aggregate["trajectory_count"],
