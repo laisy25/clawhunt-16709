@@ -1,0 +1,65 @@
+{
+  "schema": "clawhunt.trajectory-compare/1",
+  "a": {
+    "match_id": "core-rush-v020-seed101-hunter-vs-collector",
+    "scenario": "ranked-duel:seed101",
+    "version": "0.2.0",
+    "git_commit": "6157de28a61477e4f749826309f738f60c217d67",
+    "git_branch": "master",
+    "seed": 101,
+    "rules_hash": "91265b53a0fc981f62e4b863d22844b056fefc5a5857415007a68fdb7716dc28",
+    "ticks": 461,
+    "winner": 2,
+    "scores": [
+      4,
+      10
+    ],
+    "players": [
+      {
+        "slot": 1,
+        "name": "Hunter-01",
+        "strategy": "hunter"
+      },
+      {
+        "slot": 2,
+        "name": "Collector-01",
+        "strategy": "collector"
+      }
+    ]
+  },
+  "b": {
+    "match_id": "core-rush-v020-seed101-hunter-vs-collector",
+    "scenario": "ranked-duel:seed101",
+    "version": "0.2.0",
+    "git_commit": "89940c6219b7e724ad9f0a566d955f2933075038",
+    "git_branch": "main",
+    "seed": 101,
+    "rules_hash": "91265b53a0fc981f62e4b863d22844b056fefc5a5857415007a68fdb7716dc28",
+    "ticks": 461,
+    "winner": 2,
+    "scores": [
+      4,
+      10
+    ],
+    "players": [
+      {
+        "slot": 1,
+        "name": "Hunter-01",
+        "strategy": "hunter"
+      },
+      {
+        "slot": 2,
+        "name": "Collector-01",
+        "strategy": "collector"
+      }
+    ]
+  },
+  "totals": {
+    "input_ticks_compared": 462,
+    "state_ticks_compared": 462,
+    "frames_compared": 231
+  },
+  "differences": [],
+  "ok": true,
+  "note": "Provenance fields (ports, UTC times, wall_ms/arrival_ms, commit metadata) are not compared; inputs/states/frame pixels must match."
+}

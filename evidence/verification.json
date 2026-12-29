@@ -1,6 +1,6 @@
 {
   "schema": "clawhunt.verification/1",
-  "generated_utc": "2026-12-29T02:07:07.072Z",
+  "generated_utc": "2026-12-29T02:30:58.306Z",
   "tool": {
     "python": "3.12.14",
     "platform": "Windows-11-10.0.26300-SP0",
@@ -9,8 +9,8 @@
   },
   "folder": "data/trajectories",
   "git": {
-    "commit": "c7b122f8e2f00d7d2f004ffb63d00341f17ffcf3",
-    "tree": "b5e67bbea6010bb6fad605f3348e837b082ba879",
+    "commit": "89940c6219b7e724ad9f0a566d955f2933075038",
+    "tree": "89558c5ae5788c65260e865ba68b1fe2ed8294a5",
     "branch": "main",
     "code_dirty_outside_evidence": false,
     "dirty_paths_outside_evidence": []
@@ -120,7 +120,7 @@
         "BUG-001 observed under the v0.1.0 rule set (expected for the repro)"
       ],
       "ok": true,
-      "elapsed_ms": 1122.8
+      "elapsed_ms": 1103.4
     },
     {
       "path": "data\\trajectories\\core-rush-v020-seed101-hunter-vs-collector",
@@ -193,7 +193,7 @@
       "errors": [],
       "warnings": [],
       "ok": true,
-      "elapsed_ms": 3288.4
+      "elapsed_ms": 3233.7
     },
     {
       "path": "data\\trajectories\\core-rush-v020-seed202-collector-vs-hunter",
@@ -266,8 +266,8 @@
       "errors": [],
       "warnings": [],
       "ok": true,
-      "elapsed_ms": 4490.0
+      "elapsed_ms": 4338.9
     }
   ],
-  "elapsed_ms": 9649.8
+  "elapsed_ms": 9440.2
 }

@@ -1,6 +1,6 @@
 # Core Rush test record
-# tested_commit: c7b122f8e2f00d7d2f004ffb63d00341f17ffcf3
-# tested_tree: b5e67bbea6010bb6fad605f3348e837b082ba879
+# tested_commit: 89940c6219b7e724ad9f0a566d955f2933075038
+# tested_tree: 89558c5ae5788c65260e865ba68b1fe2ed8294a5
 # branch: main
 # code_dirty_outside_evidence: False
 # dirty_paths_outside_evidence: []
@@ -8,7 +8,7 @@
 # pillow: 12.3.0
 # platform: Windows-11-10.0.26300-SP0
 # e2e_temp_override: set
-# started_utc: 2026-12-29T02:06:51.526Z
+# started_utc: 2026-12-29T02:30:43.396Z
 # command: python -m unittest discover -s tests -v
 # note: a later commit that only adds evidence logs (evidence/, CHECKSUMS.sha256)
 #       does not change the tested code/data tree; see docs/DELIVERY.md section 8.
@@ -26,11 +26,11 @@ test_rules_hash_is_canonical (test_sim.SimulationTests.test_rules_hash_is_canoni
 test_swap_is_allowed_and_shared_target_alternates (test_sim.SimulationTests.test_swap_is_allowed_and_shared_target_alternates) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 5.853s
+Ran 12 tests in 5.495s
 
 OK
 
-# finished_utc: 2026-12-29T02:06:57.677Z
-# duration_seconds: 6.861
+# finished_utc: 2026-12-29T02:30:49.228Z
+# duration_seconds: 6.642
 # returncode: 0
 # result: PASS
