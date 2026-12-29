@@ -31,7 +31,7 @@
     "match_id": "core-rush-v020-seed101-hunter-vs-collector",
     "scenario": "ranked-duel:seed101",
     "version": "0.2.0",
-    "git_commit": "89940c6219b7e724ad9f0a566d955f2933075038",
+    "git_commit": "6bb97313c95422ca35495908b8dd1c0a3af40385",
     "git_branch": "main",
     "seed": 101,
     "rules_hash": "91265b53a0fc981f62e4b863d22844b056fefc5a5857415007a68fdb7716dc28",
@@ -61,5 +61,6 @@
   },
   "differences": [],
   "ok": true,
-  "note": "Provenance fields (ports, UTC times, wall_ms/arrival_ms, commit metadata) are not compared; inputs/states/frame pixels must match."
+  "frame_scope": "full PNG including HUD",
+  "note": "Full-frame pixel hashes include the HUD text (match_id, player names, tick). For pixel-level frame comparison use the same match_id and player names; inputs and state hashes are HUD-independent. Provenance fields (ports, UTC times, wall_ms/arrival_ms, commit metadata) are not compared."
 }

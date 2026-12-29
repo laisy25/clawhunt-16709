@@ -5,6 +5,11 @@ strategies are recorded again: input rows, state hashes, frame timings and
 per-frame pixel hashes.  Provenance fields (ports, timestamps, wall times,
 commit metadata) are reported but intentionally not compared.
 
+Frame pixel hashes cover the full 1006x490 PNG including the HUD, and the HUD
+text contains the recorded match_id (and player names).  Full-frame pixel
+comparison therefore requires re-using the same match_id and player names.
+Input rows and state hashes do not depend on HUD text.
+
 Usage:
   python scripts/compare_trajectories.py <trajectory_a> <trajectory_b> [--report out.json]
 """
@@ -84,7 +89,8 @@ def compare(a_dir: Path, b_dir: Path) -> dict:
         "totals": totals,
         "differences": differences,
         "ok": len(differences) == 0,
-        "note": "Provenance fields (ports, UTC times, wall_ms/arrival_ms, commit metadata) are not compared; inputs/states/frame pixels must match.",
+        "frame_scope": "full PNG including HUD",
+        "note": "Full-frame pixel hashes include the HUD text (match_id, player names, tick). For pixel-level frame comparison use the same match_id and player names; inputs and state hashes are HUD-independent. Provenance fields (ports, UTC times, wall_ms/arrival_ms, commit metadata) are not compared.",
     }
 
 

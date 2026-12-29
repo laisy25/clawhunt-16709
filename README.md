@@ -64,7 +64,7 @@ python scripts/compare_trajectories.py data/trajectories/<a> data/trajectories/<
 - 校验：`evidence/verification.json` → `all_ok: true`，`trajectory_count: 3`，`totals: {ticks: 1236, frames: 620, frames_rendered_and_matched: 620, replay_ticks: 1236, missed_inputs: 0, wall_coin_spawns: 2}`；2 个墙面金币只出现在 v0.1.0 的缺陷复现轨迹中。
 - 录制墙钟：完整对局 A 23.0 s（标称 23.05 s）、B 31.204 s（标称 31.25 s）、缺陷复现 7.468 s（标称 7.5 s），均在名义时长 −50 ms 内。
 - 校验耗时：三条合计 6.7–8.4 s（含 620 帧重渲染）：A 2.5–3.0 s、B 3.2–4.1 s、复现 0.8–1.1 s；首次冷缓存运行 11.7 s。
-- 复现性：`record_match.py` 固定 bot1→slot 1、bot2→slot 2（join 可请求空闲 slot，服务器优先分配并回退），重录不再受 TCP 连接顺序影响。用相同 seed/玩家/策略重录 seed101，与交付轨迹比较 462 个输入行（含 tick 0）、462 个状态（tick 0..461）、231 帧全部一致（`evidence/slot-repro.json`；比较工具 `scripts/compare_trajectories.py`）。
+- 复现性：`record_match.py` 固定 bot1→slot 1、bot2→slot 2（join 可请求空闲 slot，服务器优先分配并回退），重录不再受 TCP 连接顺序影响。用相同 seed/玩家/策略重录 seed101，与交付轨迹比较 462 个输入行（含 tick 0）、462 个状态（tick 0..461）、231 帧全部一致（`evidence/slot-repro.json`；比较工具 `scripts/compare_trajectories.py`）。注意：整帧 PNG 的 HUD 含 `match_id`（与玩家名）；做整帧像素比较时需使用相同 `match_id` 与玩家名，输入/状态比较不受此限制。
 - 测试记录写明被测提交与工具版本。若最终提交仅追加验证记录、未改动代码与数据，日志会注明这一差异，避免出现“录入一次日志又需要补测”的循环。
 
 ## 已实现的验收对应关系

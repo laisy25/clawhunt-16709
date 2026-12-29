@@ -92,7 +92,7 @@
 
 - **发现的问题**：原录制包装器让两个客户端按 TCP 接受顺序竞争 slot 1/2。按文档重录同一 seed 时，连接顺序可能互换，得到另一条合法但对局结构不同的轨迹（例如 seed101 得到 519 tick、10:7，而不是交付的 461 tick、4:10）。这影响“相同 seed/玩家/策略可重录出同一槽位布局”的复现承诺，但不影响已交付轨迹（manifest 记录了实际 slot，且离线复算一致）。
 - **修改**：`client.py` 的 join 可携带 `slot`；`server.py` 优先采用空闲请求槽位并回退到最小空闲槽，manifest 的 `players`/`network.clients` 按 slot 排序；`record_match.py` 固定 bot1→slot 1、bot2→slot 2。`tests/test_pipeline.py` 增加槽位断言。游戏规则、模拟语义、渲染器与三条已交付轨迹数据均未改动。
-- **验证**：用 seed101、Hunter-01(hunter)/Collector-01(collector) 重录，与交付轨迹 `core-rush-v020-seed101-hunter-vs-collector` 比较：462 个输入行（含 tick 0 空输入）、462 个状态（tick 0..461）与 231 帧的像素哈希全部一致，终局同为 461 tick、4:10、`win_score`。比较结果保存于 `evidence/slot-repro.json`，工具为 `scripts/compare_trajectories.py`。
+- **验证**：用 seed101、Hunter-01(hunter)/Collector-01(collector) 重录，与交付轨迹 `core-rush-v020-seed101-hunter-vs-collector` 比较：462 个输入行（含 tick 0 空输入）、462 个状态（tick 0..461）与 231 帧的像素哈希全部一致，终局同为 461 tick、4:10、`win_score`。比较结果保存于 `evidence/slot-repro.json`，工具为 `scripts/compare_trajectories.py`。注意：帧像素哈希包含整张 PNG 的 HUD，HUD 文本含 `match_id` 与玩家名，因此帧级像素比较需使用相同的 `match_id`/玩家名；输入行与状态哈希不受此影响。
 - **分支说明**：已交付轨迹的 `manifest.game.git_branch` 是录制时分支 `master`（公开仓库建立前）；交付仓库当前为 `main`，溯源以 `game.git_commit`/`game.git_tag` 为准，不是录制错误。
 
 ## 评审边界（如实注明，未验证事项）
