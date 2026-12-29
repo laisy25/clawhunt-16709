@@ -1,13 +1,20 @@
 {
   "schema": "clawhunt.verification/1",
-  "generated_utc": "2026-12-23T08:04:55.035Z",
+  "generated_utc": "2026-12-29T02:07:07.072Z",
   "tool": {
     "python": "3.12.14",
     "platform": "Windows-11-10.0.26300-SP0",
     "pillow": "12.3.0",
     "verifier": "scripts\\verify_all.py"
   },
-  "folder": "C:\\Users\\36315\\Documents\\Codex\\ClawHunt-Control\\data\\ClawHunt-DSH\\16709\\owner\\project\\data\\trajectories",
+  "folder": "data/trajectories",
+  "git": {
+    "commit": "c7b122f8e2f00d7d2f004ffb63d00341f17ffcf3",
+    "tree": "b5e67bbea6010bb6fad605f3348e837b082ba879",
+    "branch": "main",
+    "code_dirty_outside_evidence": false,
+    "dirty_paths_outside_evidence": []
+  },
   "trajectory_count": 3,
   "all_ok": true,
   "totals": {
@@ -21,7 +28,7 @@
   },
   "trajectories": [
     {
-      "path": "C:\\Users\\36315\\Documents\\Codex\\ClawHunt-Control\\data\\ClawHunt-DSH\\16709\\owner\\project\\data\\trajectories\\bug001-v010-seed1",
+      "path": "data\\trajectories\\bug001-v010-seed1",
       "match_id": "bug001-v010-seed1",
       "scenario": "bug-repro:BUG-001",
       "version": "0.1.0",
@@ -113,10 +120,10 @@
         "BUG-001 observed under the v0.1.0 rule set (expected for the repro)"
       ],
       "ok": true,
-      "elapsed_ms": 1050.2
+      "elapsed_ms": 1122.8
     },
     {
-      "path": "C:\\Users\\36315\\Documents\\Codex\\ClawHunt-Control\\data\\ClawHunt-DSH\\16709\\owner\\project\\data\\trajectories\\core-rush-v020-seed101-hunter-vs-collector",
+      "path": "data\\trajectories\\core-rush-v020-seed101-hunter-vs-collector",
       "match_id": "core-rush-v020-seed101-hunter-vs-collector",
       "scenario": "ranked-duel:seed101",
       "version": "0.2.0",
@@ -186,10 +193,10 @@
       "errors": [],
       "warnings": [],
       "ok": true,
-      "elapsed_ms": 3027.9
+      "elapsed_ms": 3288.4
     },
     {
-      "path": "C:\\Users\\36315\\Documents\\Codex\\ClawHunt-Control\\data\\ClawHunt-DSH\\16709\\owner\\project\\data\\trajectories\\core-rush-v020-seed202-collector-vs-hunter",
+      "path": "data\\trajectories\\core-rush-v020-seed202-collector-vs-hunter",
       "match_id": "core-rush-v020-seed202-collector-vs-hunter",
       "scenario": "ranked-duel:seed202",
       "version": "0.2.0",
@@ -259,8 +266,8 @@
       "errors": [],
       "warnings": [],
       "ok": true,
-      "elapsed_ms": 4121.0
+      "elapsed_ms": 4490.0
     }
   ],
-  "elapsed_ms": 8404.3
+  "elapsed_ms": 9649.8
 }
