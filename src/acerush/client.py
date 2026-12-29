@@ -13,6 +13,7 @@ from .rules import EMPTY_KEYS
 
 
 def run_client(host: str, port: int, name: str, strategy: str,
+               requested_slot: int | None = None,
                connect_timeout: float = 30.0, idle_timeout: float = 15.0) -> dict:
     deadline = time.time() + connect_timeout
     sock = None
@@ -26,11 +27,17 @@ def run_client(host: str, port: int, name: str, strategy: str,
         raise SystemExit("could not connect to %s:%s" % (host, port))
     sock.settimeout(idle_timeout)
     reader = sock.makefile("rb")
-    send_message(sock, {"type": "join", "protocol": 1, "name": name, "strategy": strategy})
+    send_message(sock, {
+        "type": "join", "protocol": 1, "name": name, "strategy": strategy,
+        "slot": requested_slot,
+    })
     welcome = read_message(reader)
     if not welcome or welcome.get("type") != "welcome":
         raise SystemExit("no welcome: %r" % (welcome,))
     slot = int(welcome["player"])
+    if requested_slot is not None and slot != requested_slot:
+        raise SystemExit("server assigned slot %d but slot %d was requested"
+                         % (slot, requested_slot))
     lead = int(welcome["input_lead_ticks"])
     rules = welcome["rules"]
     state = welcome["initial_state"]
@@ -93,10 +100,13 @@ def main(argv=None) -> int:
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--name", required=True)
     parser.add_argument("--strategy", choices=STRATEGIES, default="hunter")
+    parser.add_argument("--slot", type=int, choices=(1, 2), default=None,
+                        help="requested player slot; server assigns it if free")
     parser.add_argument("--log", default=None)
     parser.add_argument("--idle-timeout", type=float, default=15.0)
     args = parser.parse_args(argv)
     summary = run_client(args.host, args.port, args.name, args.strategy,
+                         requested_slot=args.slot,
                          idle_timeout=args.idle_timeout)
     text = json.dumps(summary, ensure_ascii=False, sort_keys=True)
     if args.log:

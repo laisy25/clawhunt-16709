@@ -79,12 +79,15 @@ def main(argv=None) -> int:
     port = int(listening["port"])
 
     clients = []
-    for name, strategy in ((args.bot1_name, args.bot1_strategy),
-                           (args.bot2_name, args.bot2_strategy)):
+    for index, (name, strategy) in enumerate((
+        (args.bot1_name, args.bot1_strategy),
+        (args.bot2_name, args.bot2_strategy),
+    ), start=1):
         cmd = [
             sys.executable, "-m", "acerush.client",
             "--host", "127.0.0.1", "--port", str(port),
-            "--name", name, "--strategy", strategy, "--idle-timeout", "25",
+            "--name", name, "--strategy", strategy, "--slot", str(index),
+            "--idle-timeout", "25",
         ]
         clients.append(subprocess.Popen(
             cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -135,10 +138,16 @@ def main(argv=None) -> int:
         and done is not None and done.get("event") == "done"
         and all(c["returncode"] == 0 for c in client_results)
     )
+    slots_ok = all(
+        c["summary"] is not None and c["summary"].get("slot") == index
+        for index, c in enumerate(client_results, start=1)
+    )
+    ok = ok and slots_ok
     print(json.dumps({
         "event": "run_complete" if ok else "run_failed",
         "match_id": args.match_id,
         "ok": ok,
+        "slots_ok": slots_ok,
         "elapsed_seconds": round(time.time() - started, 3),
         "server": {
             "returncode": server.returncode,

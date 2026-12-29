@@ -49,11 +49,13 @@ python -m unittest discover -s tests -v
 python scripts/verify_all.py
 
 # 4) 新录一条真实联机对局（示例：300 tick，约 15 秒）
+#    bot1 固定 slot 1、bot2 固定 slot 2；服务器按 join 请求分配槽位并排序 manifest
 python scripts/record_match.py --match-id demo-001 --seed 303 --game-version 0.2.0 --ticks 300 `
   --bot1-name Hunter-Demo --bot1-strategy hunter --bot2-name Collector-Demo --bot2-strategy collector
 
-# 5) 汇总已交付轨迹
+# 5) 汇总已交付轨迹；比较两次录制的输入/状态/帧是否一致
 python scripts/summarize.py
+python scripts/compare_trajectories.py data/trajectories/<a> data/trajectories/<b>
 ```
 
 实测结果（原文在 `evidence/`）：
@@ -62,6 +64,7 @@ python scripts/summarize.py
 - 校验：`evidence/verification.json` → `all_ok: true`，`trajectory_count: 3`，`totals: {ticks: 1236, frames: 620, frames_rendered_and_matched: 620, replay_ticks: 1236, missed_inputs: 0, wall_coin_spawns: 2}`；2 个墙面金币只出现在 v0.1.0 的缺陷复现轨迹中。
 - 录制墙钟：完整对局 A 23.0 s（标称 23.05 s）、B 31.204 s（标称 31.25 s）、缺陷复现 7.468 s（标称 7.5 s），均在名义时长 −50 ms 内。
 - 校验耗时：三条合计 6.7–8.4 s（含 620 帧重渲染）：A 2.5–3.0 s、B 3.2–4.1 s、复现 0.8–1.1 s；首次冷缓存运行 11.7 s。
+- 复现性：`record_match.py` 固定 bot1→slot 1、bot2→slot 2（join 可请求空闲 slot，服务器优先分配并回退），重录不再受 TCP 连接顺序影响。用相同 seed/玩家/策略重录 seed101，与交付轨迹比较 462 个输入行（含 tick 0）、462 个状态（tick 0..461）、231 帧全部一致（`evidence/slot-repro.json`；比较工具 `scripts/compare_trajectories.py`）。
 - 测试记录写明被测提交与工具版本。若最终提交仅追加验证记录、未改动代码与数据，日志会注明这一差异，避免出现“录入一次日志又需要补测”的循环。
 
 ## 已实现的验收对应关系
@@ -77,6 +80,7 @@ python scripts/summarize.py
 - **代码/历史/标签**：GitHub 仓库 `main` 分支，标签 `v0.1.0`（含 BUG-001 的基线）、`v0.2.0`（修复）。各轨迹 `manifest.json` 的 `git_commit` 为 40 位哈希，可用 `git log --oneline --decorate` / `git show <commit>` 核对。
 - **完整性清单**：`CHECKSUMS.sha256` 列出交付文件逐文件 SHA-256（sha256sum 兼容）；`python scripts/verify_checksums.py` 一次校验。`CHECKSUMS.sha256` 与最终 Git 提交共同固定交付内容。
 - **依赖锁与精确版本**：`requirements-lock.txt` 锁定测试用版本 `Pillow==12.3.0`；测试环境 Python 3.12.14、Windows 11、Pillow 12.3.0；画面字体为 Pillow 内嵌 Aileron Regular（No Rights Reserved，见 `THIRD_PARTY_NOTICES.md`）。
+- **分支说明**：三条已交付轨迹的 `manifest.game.git_branch` 是录制时分支 `master`（录于交付仓库建立之前）；交付仓库当前默认分支为 `main`。溯源以 `manifest.game.git_commit`/`git_tag`（v0.1.0、v0.2.0 均存在于公开仓库）为准，不表示分支名错误。
 - **测试与校验记录**：`evidence/test-unit.log`、`evidence/verification.json`、`evidence/summary.json`；独立复跑命令见上两节。最终提交号由平台交付说明给出，避免在仓库内引用自身提交号造成循环。
 
 ## 范围确认与工期前提
@@ -115,7 +119,7 @@ clawhunt-16709/（交付仓库根目录；制作环境对应 project/）
 │  ├─ SOURCES.md                来源、版本、授权与合规清单
 │  └─ PLAYTEST.md               内部试玩评审（版本/场景/tick 定位）
 ├─ src/acerush/                 引擎、服务器、客户端、bot、渲染、录制
-├─ scripts/                     录制、单条/批量校验、测试记录、汇总、逐 tick 定位、校验清单、缺陷扫描
+├─ scripts/                     录制、单条/批量校验、测试记录、汇总、逐 tick 定位、轨迹对比、校验清单、缺陷扫描
 ├─ tests/                       单元测试 + 真实联机端到端测试
 ├─ data/trajectories/           3 条交付轨迹（每条约 82–319 个文件）
 └─ evidence/                    校验报告、汇总、录制与测试日志

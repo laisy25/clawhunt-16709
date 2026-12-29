@@ -4,7 +4,7 @@
 
 **Core Rush** 是一个原创的双人实时联机竞技游戏，用于产生多人联机游玩轨迹素材。玩家在 15×11 的网格竞技场中移动、拾取能量核心（金币）得分，也可沿直线发射弹丸：命中对手时对手扣 1 分并被眩晕 15 tick。先达到 10 分者获胜；最长 60 秒，时间到按分数判定（同分为平局）。
 
-- 一局 2 名玩家（slot 1/2），通过 TCP 各自连接同一权威服务器；服务器是唯一状态推进者与唯一轨迹写入者。
+- 一局 2 名玩家（slot 1/2），通过 TCP 各自连接同一权威服务器；服务器是唯一状态推进者与唯一轨迹写入者。录制包装器固定 bot1→slot 1、bot2→slot 2（join 可请求空闲 slot），因此重录不受 TCP 连接顺序影响。
 - 输入延迟 3 tick（150 ms）预约制：客户端根据 `state[t]` 决策并发送 tick `t+3` 的输入；服务器按 tick 等待输入（上限 400 ms），超时记空输入并写入 `missed_input` 事件。
 - 两个内置 bot 策略（`hunter` 与 `collector`）用于可重复录制；协议允许替换为人工客户端（本包未附图形/键盘前端）。
 
@@ -57,16 +57,16 @@
 
 每帧一行 JSON，UTF-8，末尾 `\n`。消息：
 
-- 客户端 → 服务器：`{"type":"join","protocol":1,"name":"...","strategy":"hunter|collector|manual"}`；`{"type":"input","tick":T,"seq":N,"keys":{...}}`；`{"type":"bye"}`。
+- 客户端 → 服务器：`{"type":"join","protocol":1,"name":"...","strategy":"hunter|collector|manual","slot":1|2}`（`slot` 可省略；服务器采用空闲的请求槽位，否则分配最小空闲槽位）；`{"type":"input","tick":T,"seq":N,"keys":{...}}`；`{"type":"bye"}`。
 - 服务器 → 客户端：`{"type":"welcome","player":1,"match_id":...,"rules":{...},"initial_state":{...},"lead_ticks":3,"tick_rate_hz":20,"total_ticks":1200}`；`{"type":"state","tick":T,"state":{...}}`；`{"type":"end","match_id":...,"result":{...}}`。
 
-服务器只接受 2 个连接（按连接顺序分配 slot 1/2），绑定 `127.0.0.1` 临时端口；每个连接由独立线程读取输入，主线程按 20 Hz 推进。每 tick 等待双方输入至多 400 ms；未到者为空输入并记 `missed_input`。录制器在生成 `state[t]` 的同一步写出该 tick（含 PNG 帧），再向客户端广播状态。
+服务器只接受 2 个连接，绑定 `127.0.0.1` 临时端口；每个连接由独立线程读取输入，主线程按 20 Hz 推进。`record_match.py` 启动两个客户端时分别请求 slot 1 与 slot 2，`manifest.players`/`network.clients` 按 slot 排序，因此“相同 seed、玩家、策略”的重录不会因 TCP accept 顺序互换槽位。每 tick 等待双方输入至多 400 ms；未到者为空输入并记 `missed_input`。录制器在生成 `state[t]` 的同一步写出该 tick（含 PNG 帧），再向客户端广播状态。
 
 ### 4.2 录制器
 
 `TrajectoryRecorder` 维护一个对局目录：`inputs.jsonl`、`states.jsonl`、`events.jsonl`、`frames.jsonl`、`trajectory.csv` 与 `frames/*.png`；`manifest.json` 在所有 tick 结束后最后写入，并计算 5 个索引文件的 SHA-256。帧文件与 `frames.jsonl` 在每帧生成时写出；帧记录包含文件哈希、像素哈希、状态哈希。`manifest.counts` 用于与文件实际行数交叉核对。
 
-录制不删除/覆盖已有目录（`mkdir(exist_ok=False)`）；同一目录无法覆盖重录，避免证据混淆。`manifest.game.git_commit/tag/dirty` 在录制开始时读取，用于把轨迹绑定到代码版本。
+录制不删除/覆盖已有目录（`mkdir(exist_ok=False)`）；同一目录无法覆盖重录，避免证据混淆。`manifest.game.git_commit/tag/dirty` 在录制开始时读取，用于把轨迹绑定到代码版本；`game.git_branch` 记录**录制时**所在分支。现有三条轨迹录制于交付仓库建立之前，故其 `git_branch` 为 `master`；交付仓库当前分支为 `main`，溯源以 `git_commit`/`git_tag`（均存在于公开仓库）为准。
 
 ### 4.3 渲染
 

@@ -127,7 +127,8 @@ def run_server(args) -> int:
     result = None
     start_monotonic = None
     try:
-        for slot in (1, 2):
+        used_slots = set()
+        for _ in range(2):
             conn, addr = listener.accept()
             conn.settimeout(10.0)
             file_obj = conn.makefile("rb")
@@ -135,7 +136,13 @@ def run_server(args) -> int:
             conn.settimeout(None)
             if not join or join.get("type") != "join":
                 conn.close()
-                raise RuntimeError("client %d did not send a join message" % slot)
+                raise RuntimeError("client did not send a join message")
+            requested_slot = join.get("slot")
+            if requested_slot not in (1, 2) or requested_slot in used_slots:
+                slot = next(index for index in (1, 2) if index not in used_slots)
+            else:
+                slot = requested_slot
+            used_slots.add(slot)
             sessions.append(Session(
                 slot=slot,
                 name=str(join.get("name") or ("client%d" % slot))[:40],
@@ -145,6 +152,8 @@ def run_server(args) -> int:
                 file=file_obj,
                 joined_utc=utc_now(),
             ))
+        # Deterministic metadata order regardless of TCP accept order.
+        sessions.sort(key=lambda session: session.slot)
 
         network_meta = {
             "protocol": "ndjson-tcp/1",

@@ -117,6 +117,11 @@ class EndToEndTests(unittest.TestCase):
             self.assertTrue(report["checks"]["frames_rerender_pixel_identical"])
             self.assertTrue(report["checks"]["csv_join_table_ok"])
             self.assertTrue(report["checks"]["two_distinct_clients"])
+            self.assertEqual(
+                {c["slot"]: c["name"] for c in report["network_clients"]},
+                {1: "E2E-Alpha", 2: "E2E-Bravo"},
+                "record_match must pin bot1 to slot 1 and bot2 to slot 2",
+            )
             self.assertEqual(report["frames_rendered_and_matched"], report["frames"])
 
 

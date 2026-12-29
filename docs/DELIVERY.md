@@ -177,7 +177,7 @@ python scripts/verify_trajectory.py data/trajectories/<match_id> --report eviden
 
 ## 6. 复现与扩展
 
-- 新录一条轨迹：`python scripts/record_match.py --match-id <id> --seed <n> --game-version 0.2.0 --ticks 1200 --bot1-strategy hunter --bot2-strategy collector`。脚本会选临时端口、启动 1 个服务器进程与 2 个独立客户端进程；输出目录不能已存在（防覆盖）。
+- 新录一条轨迹：`python scripts/record_match.py --match-id <id> --seed <n> --game-version 0.2.0 --ticks 1200 --bot1-strategy hunter --bot2-strategy collector`。脚本会选临时端口、启动 1 个服务器进程与 2 个独立客户端进程；输出目录不能已存在（防覆盖）。包装器固定 bot1→slot 1、bot2→slot 2，客户端 `--slot` 请求空闲槽位，服务器优先采用并按 slot 排序 manifest，因此重录不受 TCP accept 顺序影响。可用 `python scripts/compare_trajectories.py <a> <b>` 比较两次录制的逐 tick 输入、状态哈希与逐帧像素哈希。
 - 重放历史规则：轨迹 manifest 已保存完整规则，校验器不依赖当前默认版本。要再次录制 v0.1.0 的缺陷复现，可 `git checkout v0.1.0` 后按 `docs/PLAYTEST.md` 的命令执行；当前默认 `--game-version 0.2.0` 不生成墙面金币。
 - 机器人策略、规则常量、渲染器均在 `src/acerush/`；修改规则后 `rules_hash` 会变化，已在录轨迹仍按各自保存的规则复现。若改动模拟语义，应重录并提升版本与渲染器版本。
 - 人工接入：`client.py` 使用 NDJSON/TCP；任意实现 `join → welcome → input/state → end` 的客户端（如键盘前端）可替换 bot，不改服务器与录制格式。当前交付未提供键盘/图形前端。
@@ -206,6 +206,8 @@ python scripts/verify_trajectory.py data/trajectories/<match_id> --report eviden
 - **测试记录版本**：`python scripts/run_tests.py` 运行 12 个测试并在 `evidence/test-unit.log` 头部写明实际测试的提交哈希、Git tree 哈希、Python/Pillow 版本、命令与脏状态（只统计 `evidence/` 之外的改动）；若其后某个提交只新增验证记录（不改代码/轨迹数据），日志与 `evidence/` 会注明该差异，因此不需要为“录入日志”无限产生新测试版本。`evidence/verification.json` 的 `git` 字段同样记录被测提交与 tree。最终远端提交号由平台交付说明给出，避免仓库内自引用导致循环。
 - **环境提示**：一般环境直接运行测试即可；若在受限沙箱中测试子进程无法写入测试进程创建的临时目录，可先建一个可写目录并设置 `CORE_RUSH_E2E_TMP` 指向它（测试日志会记录该变量）；这是测试环境的兼容开关，不改变被测代码与数据。
 - **换行与清单稳定**：`.gitattributes` 固定代码/文档与数据/证据的换行处理，避免 Windows/Linux 的 autocrlf 差异让 `CHECKSUMS.sha256` 失效；测试记录提交之后，若只调整证据、校验清单或此类交付元数据，不会改变被测代码与轨迹数据字节。
+- **槽位与复现性**：`record_match.py` 固定 bot1→slot 1、bot2→slot 2；`client.py --slot` 可请求槽位，服务器采用空闲请求槽并回退到最小空闲槽，manifest 的 players/network clients 按 slot 排序。相同 seed、玩家与策略重录 seed101，与交付轨迹比较 462 个输入行（含 tick 0）、462 个状态（tick 0..461）、231 帧全部一致；结果见 `evidence/slot-repro.json`，比较工具为 `scripts/compare_trajectories.py`。
+- **录制分支说明**：三条已交付轨迹的 `manifest.game.git_branch` 为 `master`，这是交付仓库建立之前的录制时分支；当前交付仓库默认分支为 `main`。溯源以 `game.git_commit`/`game.git_tag` 与公开仓库中的 v0.1.0/v0.2.0 标签为准，不代表分支名错误。
 - **复核命令**：`python scripts/locate_tick.py <trajectory> <tick>` 打印某一 tick 的帧、输入、状态、事件、CSV 行与版本字段，可直接核对 PLAYTEST 中的 OBS-002 与 BUG-001。
 
 ## 9. 范围与工期前提（交付约定）
