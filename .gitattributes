@@ -7,4 +7,8 @@
 *.json -text
 data/** -text
 evidence/** -text
+.gitattributes -text
+.gitignore -text
+LICENSE -text
+CHECKSUMS.sha256 -text
 *.png binary

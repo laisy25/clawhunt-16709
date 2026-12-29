@@ -205,6 +205,7 @@ python scripts/verify_trajectory.py data/trajectories/<match_id> --report eviden
 - **依赖锁定与精确版本**：`requirements-lock.txt` 锁定 `Pillow==12.3.0`；本包实测环境 Python 3.12.14、Windows 11、Pillow 12.3.0；画面文字使用 Pillow 内嵌 Aileron Regular（dotcolon 声明 No Rights Reserved）。`requirements.txt` 保留最小兼容约束（`Pillow>=10.1`）。
 - **测试记录版本**：`python scripts/run_tests.py` 运行 12 个测试并在 `evidence/test-unit.log` 头部写明实际测试的提交哈希、Git tree 哈希、Python/Pillow 版本、命令与脏状态（只统计 `evidence/` 之外的改动）；若其后某个提交只新增验证记录（不改代码/轨迹数据），日志与 `evidence/` 会注明该差异，因此不需要为“录入日志”无限产生新测试版本。`evidence/verification.json` 的 `git` 字段同样记录被测提交与 tree。最终远端提交号由平台交付说明给出，避免仓库内自引用导致循环。
 - **环境提示**：一般环境直接运行测试即可；若在受限沙箱中测试子进程无法写入测试进程创建的临时目录，可先建一个可写目录并设置 `CORE_RUSH_E2E_TMP` 指向它（测试日志会记录该变量）；这是测试环境的兼容开关，不改变被测代码与数据。
+- **换行与清单稳定**：`.gitattributes` 固定代码/文档与数据/证据的换行处理，避免 Windows/Linux 的 autocrlf 差异让 `CHECKSUMS.sha256` 失效；测试记录提交之后，若只调整证据、校验清单或此类交付元数据，不会改变被测代码与轨迹数据字节。
 - **复核命令**：`python scripts/locate_tick.py <trajectory> <tick>` 打印某一 tick 的帧、输入、状态、事件、CSV 行与版本字段，可直接核对 PLAYTEST 中的 OBS-002 与 BUG-001。
 
 ## 9. 范围与工期前提（交付约定）
