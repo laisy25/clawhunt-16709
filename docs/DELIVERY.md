@@ -4,10 +4,10 @@
 
 ## 1. 交付单元与目录结构
 
-本单交付 **1 套** = 以下一个 `project/` 目录（也可按需整目录压缩）：
+本单交付 **1 套** = 以下一个仓库根目录（制作环境为 `project/`；交付仓库为 https://github.com/laisy25/clawhunt-16709 ，分支 `main`；也可按需整目录压缩）：
 
 ```
-project/
+clawhunt-16709/（仓库根目录）
 ├─ src/acerush/              可运行工程源码（MIT）
 │  ├─ rules.py               规则集、规范化与哈希（rules_hash）
 │  ├─ sim.py                 确定性 20 Hz 模拟（唯一状态推进入口）
@@ -30,7 +30,7 @@ project/
 └─ evidence/                 校验报告、汇总、录制日志、测试日志
 ```
 
-版本历史：Git 仓库位于 `project/`；`v0.1.0` tag/commit `34661e8`（含 BUG-001 的规则基线），`v0.2.0` tag/commit `6157de2`（修复 BUG-001）。每条轨迹的 `manifest.json` 记录其录制时的 commit/tag 与规则哈希。
+版本历史：Git 仓库 https://github.com/laisy25/clawhunt-16709 （分支 `main`）；`v0.1.0` tag/commit `34661e8`（含 BUG-001 的规则基线），`v0.2.0` tag/commit `6157de2`（修复 BUG-001）。每条轨迹的 `manifest.json` 记录其录制时的 commit/tag 与规则哈希。
 
 ## 2. 单条轨迹目录规范
 
@@ -182,9 +182,35 @@ python scripts/verify_trajectory.py data/trajectories/<match_id> --report eviden
 - 机器人策略、规则常量、渲染器均在 `src/acerush/`；修改规则后 `rules_hash` 会变化，已在录轨迹仍按各自保存的规则复现。若改动模拟语义，应重录并提升版本与渲染器版本。
 - 人工接入：`client.py` 使用 NDJSON/TCP；任意实现 `join → welcome → input/state → end` 的客户端（如键盘前端）可替换 bot，不改服务器与录制格式。当前交付未提供键盘/图形前端。
 
-## 7. 数量核对
+## 7. 数量与统计口径核对
 
 - 轨迹条数：3（2 条完整对局 + 1 条缺陷复现）。
-- 覆盖 tick：461 + 625 + 150 = **1,236**；保存帧：231 + 313 + 76 = **620**。
-- 文件数：638（不含源码/文档/证据）；轨迹数据大小 18.49 MB。
+- 术语：`counts.ticks` 与 `result.ticks` 都是最后 tick 号 N（即完成的 tick 转移次数，操作 tick 为 1..N）；`counts.states = N+1`（含 tick 0 初始状态）；`counts.input_rows = N+1`（tick 0 是空输入行）；帧只在 `t % frame_every_n_ticks == 0` 的 tick 采样（含 tick 0）。
+- 文件数：638（三条轨迹的数据文件，不含源码/文档/证据）；轨迹数据大小 18.49 MB。
 - 完整对局局均：543 tick、272 帧；三条均 `git_dirty=false`、漏输入 0。
+
+| 轨迹 | N（操作 tick） | 状态点 tick | 采样帧 tick | 帧数 | 终止 tick / 原因 |
+|---|---|---|---|---|---|
+| `bug001-v010-seed1` | 150 | 0..150（151 个） | 0,2,...,150 | 76 | 150 / `time_cap` |
+| `core-rush-v020-seed101-hunter-vs-collector` | 461 | 0..461（462 个） | 0,2,...,460 | 231 | 461 / `win_score` |
+| `core-rush-v020-seed202-collector-vs-hunter` | 625 | 0..625（626 个） | 0,2,...,624 | 313 | 625 / `win_score` |
+| **合计** | **1,236** | **1,239 个** | — | **620** | — |
+
+说明：150 个操作 tick 对应 151 个状态点；150 为偶数，所以帧覆盖 tick 0..150，共 76 帧。461 为奇数，最后一帧在 tick 460（231 帧）；终止状态 tick 461 仍完整写入 `states.jsonl`，但按规则不采样帧。625 同理，最后一帧在 tick 624（313 帧）。这解释了“150 tick / 76 帧”“461 tick / 231 帧”“625 tick / 313 帧”，不存在把 tick 0 重复计数或漏计终止 tick 的问题。
+
+## 8. 独立获取、版本与完整性校验
+
+- **交付仓库**：https://github.com/laisy25/clawhunt-16709 ，分支 `main`，版本标签 `v0.1.0`（含 BUG-001 的基线）与 `v0.2.0`（修复）。三条轨迹 `manifest.game.git_commit` 记录的 40 位提交分别是 v0.1.0/v0.2.0 的代码提交，可用 `git show <commit>` 对照。
+- **完整性清单**：`CHECKSUMS.sha256` 为 sha256sum 兼容格式（`<hash>  <相对路径>`），覆盖仓库内除 `.git` 与清单自身之外的交付文件。校验：`python scripts/verify_checksums.py`（或 POSIX 下 `sha256sum -c CHECKSUMS.sha256`）。重新生成：`python scripts/make_checksums.py`。
+- **依赖锁定与精确版本**：`requirements-lock.txt` 锁定 `Pillow==12.3.0`；本包实测环境 Python 3.12.14、Windows 11、Pillow 12.3.0；画面文字使用 Pillow 内嵌 Aileron Regular（dotcolon 声明 No Rights Reserved）。`requirements.txt` 保留最小兼容约束（`Pillow>=10.1`）。
+- **测试记录版本**：`python scripts/run_tests.py` 运行 12 个测试并在 `evidence/test-unit.log` 头部写明实际测试的提交哈希、Git tree 哈希、Python/Pillow 版本、命令与脏状态（只统计 `evidence/` 之外的改动）；若其后某个提交只新增验证记录（不改代码/轨迹数据），日志与 `evidence/` 会注明该差异，因此不需要为“录入日志”无限产生新测试版本。`evidence/verification.json` 的 `git` 字段同样记录被测提交与 tree。最终远端提交号由平台交付说明给出，避免仓库内自引用导致循环。
+- **环境提示**：一般环境直接运行测试即可；若在受限沙箱中测试子进程无法写入测试进程创建的临时目录，可先建一个可写目录并设置 `CORE_RUSH_E2E_TMP` 指向它（测试日志会记录该变量）；这是测试环境的兼容开关，不改变被测代码与数据。
+- **复核命令**：`python scripts/locate_tick.py <trajectory> <tick>` 打印某一 tick 的帧、输入、状态、事件、CSV 行与版本字段，可直接核对 PLAYTEST 中的 OBS-002 与 BUG-001。
+
+## 9. 范围与工期前提（交付约定）
+
+- **“多人联机”**：本包指 2 个独立的 TCP 客户端进程连接同一权威服务器（127.0.0.1 回环），每局由两个 bot 策略操控。不是真人参与，也不含真人数据。若客户要求真人参与，需另行安排真人试玩、参与者知情同意/授权/隐私评估、成本与排期；当前报价与 8 小时工期不含。
+- **“试玩评审”**：`docs/PLAYTEST.md` 为制作方内部评审（脚本对局 + 逐 tick/逐帧自动校验 + 关键帧目视）；不是第三方玩家评价、问卷或独立评测机构结论。OBS-002..005 是制作方设计观察，不应当作“玩家评价”。
+- **工期与修订**：8 小时交付与 1 轮修订以本仓库现有原型和测试可直接运行为前提（当前已实测）。若交付时工程需要重建、改规则/换环境，或新增轨迹、真人试玩、公网联机测试、人工前端、音视频成片，属于范围外，需重新确认工期并另行计价。
+- **访问边界**：本包仅在本机回环验证，未验证公网延迟/丢包、>1 小时长稳、并发压测、安全渗透；跨 Pillow/字体版本的逐像素重渲染可能不同，可先用 `verify_trajectory.py --no-render` 做状态/输入/文件哈希与 CSV 校验。
+

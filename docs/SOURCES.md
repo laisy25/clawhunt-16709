@@ -37,7 +37,7 @@
 
 ## 3. 可追溯性
 
-- 代码版本：Git 仓库位于 `project/`；`v0.1.0` = `34661e8e835ec638641231ca521167a0ac4bf705`；`v0.2.0` = `6157de28a61477e4f749826309f738f60c217d67`。三条轨迹启动录制时 `manifest.game.git_dirty=false`。
+- 代码版本：交付仓库 https://github.com/laisy25/clawhunt-16709 （分支 `main`，制作环境目录 `project/` 的内容即仓库根目录）；`v0.1.0` = `34661e8e835ec638641231ca521167a0ac4bf705`；`v0.2.0` = `6157de28a61477e4f749826309f738f60c217d67`。三条轨迹启动录制时 `manifest.game.git_dirty=false`。
 - 规则版本：每条轨迹 `manifest.game.rules` 为该国实际使用的完整规则快照（含 `coin_spawn_avoids_walls`、墙格列表、时长等），`rules_hash` 为其 SHA-256。v0.1.0 复现轨迹的 `rules_hash=40220cf4f6342e6523193c568acfb3b70f91072be7c6289117965e5bb1fca10a`；两条 v0.2.0 完整对局的 `rules_hash=91265b53a0fc981f62e4b863d22844b056fefc5a5857415007a68fdb7716dc28`。规则哈希随 `total_ticks` 等字段变化，以各轨迹 manifest 为准。
 - 输入/状态/帧：`trajectory.csv` 给出逐 tick 的 `frame_file`、`input_p1/p2`、分数与 `state_hash`；`inputs.jsonl`/`states.jsonl` 给出完整对象；`frames.jsonl` 给出每帧文件哈希与像素哈希；`manifest.file_hashes` 给出索引文件哈希。可由 `scripts/verify_trajectory.py` 复算。
 - 网络：每条轨迹 `manifest.network` 记录 2 个不同 remote 地址、连接 UTC、输入包数、迟到/重复计数与漏输入数；`events.jsonl` 记录 `network_join`。两次真人不存在——玩家为可复现的脚本 bot，声明见下。

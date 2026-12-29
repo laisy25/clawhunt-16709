@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import platform
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -20,20 +21,55 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
 
 
+def git_state() -> dict:
+    """Record the tested commit/tree; evidence-only edits do not count as code dirt."""
+    state = {"commit": None, "tree": None, "branch": None,
+             "code_dirty_outside_evidence": None}
+    try:
+        state["commit"] = subprocess.check_output(
+            ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True,
+            stderr=subprocess.DEVNULL).strip()
+        state["tree"] = subprocess.check_output(
+            ["git", "-C", str(ROOT), "rev-parse", "HEAD^{tree}"], text=True,
+            stderr=subprocess.DEVNULL).strip()
+        state["branch"] = subprocess.check_output(
+            ["git", "-C", str(ROOT), "rev-parse", "--abbrev-ref", "HEAD"], text=True,
+            stderr=subprocess.DEVNULL).strip()
+        output = subprocess.check_output(
+            ["git", "-C", str(ROOT), "status", "--porcelain", "--untracked-files=no"],
+            text=True, stderr=subprocess.DEVNULL)
+        dirty = []
+        for line in output.splitlines():
+            path = line[3:].strip().strip('"')
+            if not (path.startswith("evidence/") or path == "CHECKSUMS.sha256"):
+                dirty.append(path)
+        state["code_dirty_outside_evidence"] = bool(dirty)
+        state["dirty_paths_outside_evidence"] = dirty
+    except Exception:
+        pass
+    return state
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Verify all Core Rush trajectories")
-    parser.add_argument("folder", nargs="?", default=str(ROOT / "data" / "trajectories"))
+    parser.add_argument("folder", nargs="?", default="data/trajectories")
     parser.add_argument("--report", default=str(ROOT / "evidence" / "verification.json"))
     parser.add_argument("--no-render", action="store_true")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args(argv)
 
     started = time.time()
+    folder_display = args.folder
     folder = Path(args.folder)
-    folders = sorted(p.parent for p in folder.glob("*/manifest.json"))
+    scan_root = folder if folder.is_absolute() else (ROOT / folder)
+    folders = sorted(p.parent for p in scan_root.glob("*/manifest.json"))
     reports = []
     for traj in folders:
-        report = verify_trajectory(traj, render_checks=not args.no_render,
+        try:
+            display = traj.resolve().relative_to(ROOT)
+        except (ValueError, OSError):
+            display = traj
+        report = verify_trajectory(display, render_checks=not args.no_render,
                                    verbose=False)
         reports.append(report)
 
@@ -52,7 +88,8 @@ def main(argv=None) -> int:
             "pillow": pillow_version,
             "verifier": str(Path(__file__).resolve().relative_to(ROOT)),
         },
-        "folder": str(folder),
+        "folder": folder_display,
+        "git": git_state(),
         "trajectory_count": len(reports),
         "all_ok": all(r["ok"] for r in reports),
         "totals": {
@@ -73,6 +110,7 @@ def main(argv=None) -> int:
     print(json.dumps({
         "schema": aggregate["schema"],
         "report": args.report,
+        "git": aggregate["git"],
         "all_ok": aggregate["all_ok"],
         "trajectory_count": aggregate["trajectory_count"],
         "totals": aggregate["totals"],

@@ -52,9 +52,20 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def display_path(path: Path) -> str:
+    """Never leak an absolute authoring path into a report when avoidable."""
+    try:
+        return str(Path(path).resolve().relative_to(ROOT))
+    except (ValueError, OSError):
+        return str(path)
+
+
 def verify_trajectory(traj_dir: Path, render_checks: bool = True, verbose: bool = False) -> dict:
     started = time.time()
     traj_dir = Path(traj_dir)
+    if not traj_dir.is_absolute() and (ROOT / traj_dir).exists():
+        traj_dir = ROOT / traj_dir
+    reported_path = display_path(traj_dir)
     errors = []
     warnings = []
     checks = {}
@@ -65,7 +76,7 @@ def verify_trajectory(traj_dir: Path, render_checks: bool = True, verbose: bool 
     manifest_path = traj_dir / "manifest.json"
     if not manifest_path.exists():
         return {
-            "path": str(traj_dir), "ok": False, "errors": ["manifest.json missing"],
+            "path": reported_path, "ok": False, "errors": ["manifest.json missing"],
             "warnings": [], "checks": {}, "elapsed_ms": 0,
         }
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -99,7 +110,7 @@ def verify_trajectory(traj_dir: Path, render_checks: bool = True, verbose: bool 
     if not states:
         fail("states.jsonl is empty")
         return {
-            "path": str(traj_dir), "match_id": manifest.get("match_id"), "version": version,
+            "path": reported_path, "match_id": manifest.get("match_id"), "version": version,
             "ok": False, "errors": errors, "warnings": warnings, "checks": checks,
             "elapsed_ms": round((time.time() - started) * 1000, 1),
         }
@@ -314,7 +325,7 @@ def verify_trajectory(traj_dir: Path, render_checks: bool = True, verbose: bool 
         warnings.append("%d input packets missed their deadline" % missed_inputs)
 
     report = {
-        "path": str(traj_dir),
+        "path": reported_path,
         "match_id": manifest.get("match_id"),
         "scenario": manifest.get("scenario"),
         "version": version,

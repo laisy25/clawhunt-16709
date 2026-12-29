@@ -8,10 +8,12 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +24,8 @@ from acerush import __version__  # noqa: E402
 
 def run_json_command(cmd, env, timeout):
     completed = subprocess.run(
-        cmd, cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=timeout,
+        cmd, cwd=str(ROOT), env=env, capture_output=True, text=True,
+        encoding="utf-8", errors="replace", timeout=timeout,
     )
     payload = None
     for line in reversed((completed.stdout or "").strip().splitlines()):
@@ -35,22 +38,54 @@ def run_json_command(cmd, env, timeout):
     return completed, payload
 
 
+@contextmanager
+def temp_workspace():
+    """Workspace for the E2E match.
+
+    Normally a fresh system temp directory.  In restricted sandboxes the child
+    server process may not be allowed into a directory created by the test
+    process, so CORE_RUSH_E2E_TMP can point to a pre-created writable root.
+    Cleanup is best-effort and never changes a test verdict.
+    """
+    override = os.environ.get("CORE_RUSH_E2E_TMP")
+    if override:
+        root = Path(override)
+        root.mkdir(parents=True, exist_ok=True)
+        yield str(root)
+        return
+    root = tempfile.mkdtemp(prefix="core-rush-e2e-")
+    try:
+        yield root
+    finally:
+        try:
+            shutil.rmtree(root)
+        except Exception:
+            pass
+
+
 class EndToEndTests(unittest.TestCase):
     def test_record_and_verify_one_short_networked_match(self):
         env = os.environ.copy()
         env["PYTHONPATH"] = str(ROOT / "src") + (
             os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else ""
         )
-        with tempfile.TemporaryDirectory(prefix="core-rush-e2e-") as tmp:
+        env["PYTHONUTF8"] = "1"
+        env["PYTHONIOENCODING"] = "utf-8"
+        # ignore_cleanup_errors keeps the test result independent of OS/file-lock
+        # cleanup problems (e.g. restricted CI sandboxes); assertions still cover
+        # a real recorded match and a successful verifier run.
+        match_id = "e2e-%d" % os.getpid()
+        with temp_workspace() as tmp:
             record = subprocess.run(
                 [
                     sys.executable, str(ROOT / "scripts" / "record_match.py"),
-                    "--out", tmp, "--match-id", "e2e", "--scenario", "e2e-smoke",
+                    "--out", tmp, "--match-id", match_id, "--scenario", "e2e-smoke",
                     "--seed", "5", "--game-version", __version__, "--ticks", "40",
                     "--bot1-name", "E2E-Alpha", "--bot1-strategy", "hunter",
                     "--bot2-name", "E2E-Bravo", "--bot2-strategy", "collector",
                 ],
-                cwd=str(ROOT), env=env, capture_output=True, text=True, timeout=90,
+                cwd=str(ROOT), env=env, capture_output=True, text=True,
+                encoding="utf-8", errors="replace", timeout=90,
             )
             self.assertEqual(record.returncode, 0,
                              (record.stdout or "")[-1500:] + (record.stderr or "")[-1500:])
@@ -70,7 +105,7 @@ class EndToEndTests(unittest.TestCase):
 
             verify, report = run_json_command(
                 [sys.executable, str(ROOT / "scripts" / "verify_trajectory.py"),
-                 str(Path(tmp) / "e2e")],
+                 str(Path(tmp) / match_id)],
                 env, timeout=120,
             )
             self.assertEqual(verify.returncode, 0,

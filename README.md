@@ -1,8 +1,10 @@
 # B3 游玩轨迹交付包 — Core Rush（多人联机 · 中等）
 
-**选题一句话**：两名玩家在 15×11 网格竞技场抢能量核心、可用直线射击减速并扣对手 1 分，先到 10 分者获胜；权威服务器以 20 Hz 推进，把每 tick 的画面、操作、结果严格对齐记录。
+**选题一句话**：两名玩家在 15×11 网格竞技场抢能量核心、可用直线射击眩晕并扣对手 1 分，先到 10 分者获胜；权威服务器以 20 Hz 推进，把每 tick 的画面、操作、结果严格对齐记录。
 
-本包是 **一套原创、可运行、可重放、可逐帧复核** 的多人联机游玩轨迹材料：1 个可运行工程（源码、素材生成器、版本历史、设计文档）＋ 2 条完整 1v1 对局轨迹 ＋ 1 条缺陷复现轨迹 ＋ 1 份内部试玩评审 ＋ 校验证据。没有第三方便宜素材、真实生产数据、凭证或个人信息。
+本包是 **一套原创、可运行、可重放、可逐帧复核** 的多人联机游玩轨迹材料：1 个可运行工程（源码、素材生成器、版本历史、设计文档）＋ 2 条完整 1v1 对局轨迹 ＋ 1 条缺陷复现轨迹 ＋ 1 份内部试玩评审 ＋ 校验证据。没有第三方版权素材、真实生产数据、凭证或个人信息。
+
+**交付仓库**：https://github.com/laisy25/clawhunt-16709 （`main`；历史含 `v0.1.0`、`v0.2.0` 两个版本标签）。
 
 ## 交付清单（可逐项核对）
 
@@ -25,15 +27,22 @@
 
 每条轨迹的 `manifest.json` 已记录：规则快照与 `rules_hash`、`seed`、`game.version`、`git_commit`、`git_tag`、`git_dirty=false`、网络客户端地址/端口/输入包数、对齐契约、文件 SHA-256、结果与结束原因。三条轨迹分别由两个**独立进程、独立 TCP 连接**的客户端在同一权威服务器上完成（127.0.0.1，临时端口；输入包 152/152、463/463、627/627，漏输入 0）。
 
+**计数口径**：表中的 tick 指最后 tick 号 N（1..N 共 N 次状态转移）；状态点含 tick 0，共 N+1 个；帧只在偶数 tick（含 0）采样。因此 150 tick→151 个状态点、76 帧（tick 0..150），461 tick→462 个状态点、231 帧（tick 0..460），625 tick→626 个状态点、313 帧（tick 0..624）；合计 1,236 次操作 tick、1,239 个状态点、620 帧。逐局明细见 `docs/DELIVERY.md` §7。
+
 ## 工程能运行：复现命令
 
 环境：Python 3.12（仅标准库即可运行服务器/客户端；渲染与校验需 Pillow ≥ 10.1；本包在 Python 3.12.14 + Pillow 12.3.0 + Windows 实测）。
 
 ```powershell
-# 1) 安装唯一第三方依赖（Pillow）
+# 0) 获取交付仓库与带版本的代码
+git clone https://github.com/laisy25/clawhunt-16709.git
+cd clawhunt-16709
+
+# 1) 安装唯一第三方依赖（Pillow；也可用 -r requirements-lock.txt 锁定 12.3.0）
 python -m pip install -r requirements.txt
 
 # 2) 全量测试：11 个引擎/端到端单元测试 + 1 个真实双客户端录制—校验测试
+#    方式 A：直接运行；方式 B：python scripts/run_tests.py（写含被测提交信息的 evidence/test-unit.log）
 python -m unittest discover -s tests -v
 
 # 3) 重放并重渲染验证全部已交付轨迹（约 7–8 秒；首次冷缓存约 12 秒）
@@ -53,6 +62,7 @@ python scripts/summarize.py
 - 校验：`evidence/verification.json` → `all_ok: true`，`trajectory_count: 3`，`totals: {ticks: 1236, frames: 620, frames_rendered_and_matched: 620, replay_ticks: 1236, missed_inputs: 0, wall_coin_spawns: 2}`；2 个墙面金币只出现在 v0.1.0 的缺陷复现轨迹中。
 - 录制墙钟：完整对局 A 23.0 s（标称 23.05 s）、B 31.204 s（标称 31.25 s）、缺陷复现 7.468 s（标称 7.5 s），均在名义时长 −50 ms 内。
 - 校验耗时：三条合计 6.7–8.4 s（含 620 帧重渲染）：A 2.5–3.0 s、B 3.2–4.1 s、复现 0.8–1.1 s；首次冷缓存运行 11.7 s。
+- 测试记录写明被测提交与工具版本。若最终提交仅追加验证记录、未改动代码与数据，日志会注明这一差异，避免出现“录入一次日志又需要补测”的循环。
 
 ## 已实现的验收对应关系
 
@@ -61,6 +71,19 @@ python scripts/summarize.py
 3. **三要素可对齐**：对任意 tick `t`：画面 `frames/frame_{t:05d}.png = render(state[t])`；操作 `inputs.jsonl` 的 tick `t` 行就是生成 `state[t]` 所应用的输入；结果（位置、分数、眩晕、winner、end_reason）全部在 `states.jsonl` 的 `state[t]` 内。校验器从 `state[0]` 按输入重放到结束，比对全部状态哈希；再把每一帧重新渲染与记录像素哈希比对。完整定义见 `docs/DELIVERY.md`。
 4. **评审可定位到版本与场景**：`docs/PLAYTEST.md` 中每条评审都带 `version / tag / commit / match_id / scenario / tick`，并给出对应文件与复核命令。BUG-001 有 v0.1.0 复现轨迹与 v0.2.0 修复后的 0 墙面金币对照。
 5. **来源与授权**：`docs/SOURCES.md` 逐项列明代码、文档、画面、轨迹、运行时依赖、字体的来源与许可证；MIT（代码）与 CC BY 4.0（非代码内容）均明确覆盖 AI 模型训练与评测、复制、改写加工、分发和商业使用，署名方式已写明。
+
+## 可独立复核入口与交付完整性
+
+- **代码/历史/标签**：GitHub 仓库 `main` 分支，标签 `v0.1.0`（含 BUG-001 的基线）、`v0.2.0`（修复）。各轨迹 `manifest.json` 的 `git_commit` 为 40 位哈希，可用 `git log --oneline --decorate` / `git show <commit>` 核对。
+- **完整性清单**：`CHECKSUMS.sha256` 列出交付文件逐文件 SHA-256（sha256sum 兼容）；`python scripts/verify_checksums.py` 一次校验。`CHECKSUMS.sha256` 与最终 Git 提交共同固定交付内容。
+- **依赖锁与精确版本**：`requirements-lock.txt` 锁定测试用版本 `Pillow==12.3.0`；测试环境 Python 3.12.14、Windows 11、Pillow 12.3.0；画面字体为 Pillow 内嵌 Aileron Regular（No Rights Reserved，见 `THIRD_PARTY_NOTICES.md`）。
+- **测试与校验记录**：`evidence/test-unit.log`、`evidence/verification.json`、`evidence/summary.json`；独立复跑命令见上两节。最终提交号由平台交付说明给出，避免在仓库内引用自身提交号造成循环。
+
+## 范围确认与工期前提
+
+- **玩家**：三条轨迹中的“玩家”均为确定性 bot（`hunter` / `collector`），每个 bot 是独立 TCP 客户端进程，连接 `127.0.0.1` 上的同一权威服务器；**不是真人玩家，也不是真实用户数据**。若客户要求“多人联机”必须包含真人参与，需另行安排真人试玩，并处理参与者知情同意、隐私/授权、成本与排期；当前报价与 8 小时工期不含真人试玩。
+- **评审**：`docs/PLAYTEST.md` 是制作方内部评审（脚本对局 + 逐 tick/逐帧自动校验 + 关键帧目视），**不是第三方玩家评价或用户研究**；其中 OBS-002..005 是内部设计观察，不是“玩家评价”。
+- **工期前提**：8 小时交付与 1 轮修订以本仓库现有原型和测试可直接运行为前提（当前已实测通过）。若交付时工程需要重建、改规则/换环境，或追加轨迹、真人试玩、公网联机测试、人工前端、音视频成片，工期与修订边界需重新确认并另行计价。
 
 ## 同类可供量
 
@@ -78,19 +101,21 @@ python scripts/summarize.py
 ## 目录
 
 ```
-project/
+clawhunt-16709/（交付仓库根目录；制作环境对应 project/）
 ├─ README.md                    本文件
 ├─ LICENSE                      MIT（代码）
 ├─ CONTENT-LICENSE.md           CC BY 4.0（文档、画面、轨迹、评审）
 ├─ THIRD_PARTY_NOTICES.md       第三方运行时依赖与字体说明
 ├─ requirements.txt             Pillow>=10.1
+├─ requirements-lock.txt        测试用锁定版本（Pillow==12.3.0）
+├─ CHECKSUMS.sha256             交付文件逐文件 SHA-256 清单
 ├─ docs/
 │  ├─ DESIGN.md                 规则、确定性、联机协议与录制设计
-│  ├─ DELIVERY.md               交付结构、文件格式、对齐语义、示例与复核步骤
+│  ├─ DELIVERY.md               交付结构、文件格式、对齐语义、统计口径、示例与复核步骤
 │  ├─ SOURCES.md                来源、版本、授权与合规清单
 │  └─ PLAYTEST.md               内部试玩评审（版本/场景/tick 定位）
 ├─ src/acerush/                 引擎、服务器、客户端、bot、渲染、录制
-├─ scripts/                     录制、单条校验、批量校验、汇总、缺陷复现扫描
+├─ scripts/                     录制、单条/批量校验、测试记录、汇总、逐 tick 定位、校验清单、缺陷扫描
 ├─ tests/                       单元测试 + 真实联机端到端测试
 ├─ data/trajectories/           3 条交付轨迹（每条约 82–319 个文件）
 └─ evidence/                    校验报告、汇总、录制与测试日志

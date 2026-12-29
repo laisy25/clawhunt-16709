@@ -42,6 +42,10 @@ def main(argv=None) -> int:
     env = os.environ.copy()
     existing = env.get("PYTHONPATH", "")
     env["PYTHONPATH"] = str(SRC) + (os.pathsep + existing if existing else "")
+    # Keep child process JSON and the parent's decoding on one encoding even on
+    # Windows consoles whose legacy code page is not UTF-8.
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
 
     server_cmd = [
         sys.executable, "-m", "acerush.server",
@@ -58,7 +62,7 @@ def main(argv=None) -> int:
     started = time.time()
     server = subprocess.Popen(
         server_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-        text=True, cwd=str(ROOT), env=env,
+        text=True, encoding="utf-8", errors="replace", cwd=str(ROOT), env=env,
     )
     listening_line = server.stdout.readline()
     if not listening_line:
@@ -84,7 +88,7 @@ def main(argv=None) -> int:
         ]
         clients.append(subprocess.Popen(
             cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-            text=True, cwd=str(ROOT), env=env,
+            text=True, encoding="utf-8", errors="replace", cwd=str(ROOT), env=env,
         ))
 
     total_ticks = args.ticks if args.ticks is not None else 1200
